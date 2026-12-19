@@ -1,0 +1,16 @@
+diff --git a/target/linux/qualcommax/image/ipq60xx.mk b/target/linux/qualcommax/image/ipq60xx.mk
+index c826f8c..a2394af 100644
+--- a/target/linux/qualcommax/image/ipq60xx.mk
++++ b/target/linux/qualcommax/image/ipq60xx.mk
+@@ -351,6 +351,11 @@ TARGET_DEVICES += link_nn6000-v1
+ define Device/link_nn6000-v2
+ 	$(Device/link_nn6000-v1)
+ 	DEVICE_MODEL := NN6000 v2
++	DEVICE_PACKAGES := -ipq-wifi-link_nn6000 -ath11k-firmware-ipq6018 \
++		-kmod-ath11k -kmod-ath11k-ahb -kmod-ath11k-pci -kmod-ath \
++		-kmod-mac80211 -kmod-cfg80211 \
++		-hostapd-common -wpad-openssl -wifi-scripts -wireless-regdb -iw \
++		-kmod-qca-nss-drv-wifi-meshmgr
+ endef
+ TARGET_DEVICES += link_nn6000-v2
+ 

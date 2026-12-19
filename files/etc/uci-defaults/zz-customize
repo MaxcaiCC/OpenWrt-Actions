@@ -1,0 +1,39 @@
+#!/bin/sh
+# Custom uci-defaults: set default theme, language, timezone, and Nikki domestic-mirror preset
+
+# --- LuCI default theme: Vantage, Chinese ---
+uci -q set luci.main.lang='zh_cn'
+uci -q set luci.main.mediaurlbase='/luci-static/vantage'
+uci -q commit luci
+
+# --- System localization ---
+uci -q set system.@system[0].timezone='CST-8'
+uci -q set system.@system[0].zonename='Asia/Shanghai'
+uci -q commit system
+
+# --- Nikki: domestic mirrors + embedded geodata/UI (out-of-box, no GitHub needed) ---
+# Only apply if nikki config exists (package installed)
+if [ -f /etc/config/nikki ]; then
+	uci -q set nikki.@mixin[0].ui_url='https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip'
+	uci -q set nikki.@mixin[0].ui_path='ui'
+	uci -q set nikki.@mixin[0].geosite_url='https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat'
+	uci -q set nikki.@mixin[0].geoip_mmdb_url='https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb'
+	uci -q set nikki.@mixin[0].geoip_dat_url='https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat'
+	uci -q set nikki.@mixin[0].geox_auto_update='0'
+	uci -q commit nikki
+fi
+
+
+# --- Default LAN IP: migrate stock 192.168.1.1 to 192.168.2.1 (only if still stock) ---
+cur_lan=$(uci -q get network.lan.ipaddr)
+if [ "$cur_lan" = "192.168.1.1/24" ] || [ "$cur_lan" = "192.168.1.1" ]; then
+	uci -q delete network.lan.ipaddr
+	uci -q add_list network.lan.ipaddr='192.168.2.1/24'
+	uci -q commit network
+fi
+
+
+# --- LuCI static assets cache bust: refresh /lib/apk/db/installed mtime so the resource version (?v=) changes ---
+touch /lib/apk/db/installed 2>/dev/null
+
+exit 0

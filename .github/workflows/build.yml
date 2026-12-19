@@ -1,0 +1,91 @@
+name: Build LibWrt for Link NN6000 v2
+
+on:
+  schedule:
+    # 每天 02:00（北京时间，UTC 18:00）
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'configs/**'
+      - 'files/**'
+      - 'patches/**'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: libwrt-nn6000v2-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      REPO_DIR: ${{ github.workspace }}
+      UPSTREAM_URL: https://github.com/LiBwrt/LibWrt.git
+      UPSTREAM_BRANCH: 25.12-nss
+      CCACHE_DIR: /home/runner/.ccache-libwrt
+      CCACHE_MAXSIZE: 3G
+      FORCE_UNSAFE_CONFIGURE: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Checkout build repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            autoconf automake autopoint binutils bison build-essential bzip2 \
+            ccache cmake cpio curl device-tree-compiler ecj fastjar file flex \
+            g++ gawk gettext git gperf haveged intltool libelf-dev \
+            libglib2.0-dev libgmp3-dev libltdl-dev libmpc-dev libmpfr-dev \
+            libncurses-dev libpython3-dev libssl-dev libtool make \
+            mkisofs ninja-build p7zip-full patch perl pigz pkg-config \
+            python3 python3-docutils python3-pyelftools python3-setuptools \
+            re2c rsync scons squashfs-tools subversion swig tar texinfo \
+            time uglifyjs unzip upx-ucl vim wget xmlto xxd xz-utils \
+            zlib1g-dev zstd
+
+      - name: Prepare source, feeds, patches and config
+        run: bash "$REPO_DIR/scripts/prepare.sh"
+
+      - name: Cache OpenWrt downloads
+        uses: actions/cache@v4
+        with:
+          path: openwrt/dl
+          key: dl-${{ github.run_id }}
+          restore-keys: |
+            dl-
+
+      - name: Cache compiler cache (ccache)
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.ccache-libwrt
+          key: ccache-${{ github.run_id }}
+          restore-keys: |
+            ccache-
+
+      - name: Build firmware
+        run: bash "$REPO_DIR/scripts/build.sh"
+
+      - name: Publish single latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: bash "$REPO_DIR/scripts/release.sh"

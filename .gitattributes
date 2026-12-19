@@ -1,0 +1,8 @@
+* text=auto eol=lf
+files/** -text
+*.dat binary
+*.bin binary
+*.patch text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
