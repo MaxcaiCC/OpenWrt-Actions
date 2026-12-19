@@ -95,7 +95,12 @@ for sym in \
   CONFIG_PACKAGE_luci-app-upnp CONFIG_PACKAGE_miniupnpd-nftables \
   CONFIG_PACKAGE_luci-app-arpbind CONFIG_PACKAGE_luci-app-wol \
   CONFIG_PACKAGE_luci-app-statistics CONFIG_PACKAGE_luci-app-vnstat2 \
-  CONFIG_PACKAGE_luci-i18n-base-zh-cn
+  CONFIG_PACKAGE_luci-app-diskman CONFIG_PACKAGE_luci-app-samba4 CONFIG_PACKAGE_luci-app-hd-idle \
+  CONFIG_PACKAGE_kmod-usb3 CONFIG_PACKAGE_kmod-usb-storage CONFIG_PACKAGE_kmod-usb-storage-uas \
+  CONFIG_PACKAGE_kmod-fs-exfat CONFIG_PACKAGE_kmod-fs-ntfs3 CONFIG_PACKAGE_kmod-fs-btrfs \
+  CONFIG_PACKAGE_samba4-server CONFIG_PACKAGE_hd-idle CONFIG_PACKAGE_usbutils \
+  CONFIG_PACKAGE_luci-i18n-base-zh-cn CONFIG_PACKAGE_luci-i18n-diskman-zh-cn \
+  CONFIG_PACKAGE_luci-i18n-samba4-zh-cn CONFIG_PACKAGE_luci-i18n-hd-idle-zh-cn
 do
   grep -qx "$sym=y" .config || { echo "ERROR: $sym is not enabled"; missing=1; }
 done

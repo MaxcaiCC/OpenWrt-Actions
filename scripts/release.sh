@@ -37,7 +37,8 @@ LibWrt firmware for **Link NN6000 v2** (qualcommax / ipq60xx), rolling \`latest\
 Included / customized:
 - Default LAN IP \`192.168.2.1\`, Wi-Fi modules removed, NSS offload preserved
 - Vantage theme + apps, Nikki (pre-seeded geodata/UI), SmartDNS, EasyTier, UPnP, Arpbind, WoL, and monitoring tools
-- mosdns 5.3.4 + luci-app-mosdns (sbwml), AdGuardHome + luci-app-adguardhome (MinimaxFlora)
+- mosdns + luci-app-mosdns (sbwml), AdGuardHome + luci-app-adguardhome (MinimaxFlora)
+- USB 3.0 storage (xhci/UAS, exFAT/NTFS3/ext4/FAT32/f2fs/btrfs, automount) + DiskMan, Samba 4, hd-idle
 - Optimizations: LTO, mold, ccache (DEVEL); kernel debug info reduced
 
 Assets:

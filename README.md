@@ -6,6 +6,7 @@
 **这个仓库用于自动编译适用于 Link NN6000 v2 的 OpenWrt 固件**：基于 [LiBwrt/LibWrt](https://github.com/LiBwrt/LibWrt) 的 `25.12-nss` 分支，由 GitHub Actions 定时拉取上游最新源码并构建，产物发布在本仓库唯一的 `latest` Release 中，可直接下载刷机。
 
 - **目标设备**：Link NN6000 v2（`qualcommax/ipq60xx`，Profile `link_nn6000-v2`，IPQ6018 四核 Cortex-A53，2GB RAM，4GB eMMC，**定位为纯有线主路由**）。
+- **预置能力**：Vantage 中文主题套件、Nikki / SmartDNS / MosDNS / AdGuardHome、EasyTier / UPnP / Arpbind / WoL，以及 **USB 3.0 存储扩展 + DiskMan + Samba 4 文件共享 + hd-idle 硬盘休眠**、流量监控与排障工具。
 - **自动构建**：每天北京时间 **02:00**（UTC 18:00）自动构建；也可在 [Actions 页面](https://github.com/MaxcaiCC/LibWrt-Actions/actions/workflows/build.yml) 手动点击 `Run workflow`，或修改本仓库 `configs/`、`files/`、`patches/`、`scripts/` 后推送自动触发。
 - **与上游同步**：每次构建都会重新克隆 `LiBwrt/LibWrt` `25.12-nss` 最新提交，并重新拉取外部应用仓库（[`sbwml/luci-app-mosdns`](https://github.com/sbwml/luci-app-mosdns)、[`MinimaxFlora/luci-app-adguardhome`](https://github.com/MinimaxFlora/luci-app-adguardhome)）默认分支，不锁定旧版本。
 - **单个 Release**：仓库中只保留一个名为 [`latest`](https://github.com/MaxcaiCC/LibWrt-Actions/releases/tag/latest) 的 Release；每次构建成功会先删除旧 `latest` 再重建同名发布，历史产物不会堆积。
@@ -45,7 +46,7 @@ sha256sum -c sha256sums.txt
 
 ## 固件包含的软件包
 
-构建选择以 [`configs/nn6000v2.config`](configs/nn6000v2.config) 为准（完整 `.config` 快照，含全部依赖选择，共选择 350+ 个包）。具体版本随上游每日更新，以下按用途分类说明：
+构建选择以 [`configs/nn6000v2.config`](configs/nn6000v2.config) 为准（完整 `.config` 快照，含全部依赖选择，共启用约 410 个包）。具体版本随上游每日更新，以下按用途分类说明：
 
 ### 1. 系统基础
 
@@ -54,7 +55,7 @@ sha256sum -c sha256sums.txt
 | 基础框架 | `luci`、`luci-mod-admin-full`、`uhttpd`、`dropbear`、`dnsmasq-full`、`netifd`、`procd`、`apk`、`nftables`（`nftables-json`、`kmod-nft-core/nat/offload/fib/socket/tproxy`） |
 | 路由与加速 | **NSS 硬件加速全套**（`kmod-qca-nss-drv`、`ecm`、`dp`、`ssdk` 等 21 个 kmod 及 NSS 固件）、**FullCONE NAT**（`kmod-nft-fullcone`）、**TCP BBR**（`kmod-tcp-bbr`）、`tc-full` |
 | 协议支持 | PPPoE（`ppp`、`ppp-mod-pppoe`）、IPv6（`luci-proto-ipv6`）、`6rd` |
-| 存储与文件系统 | `e2fsprogs`、`f2fs-tools`、`ntfs3-mount`、`automount`、`blkid`、`losetup` |
+| 存储与文件系统 | `e2fsprogs`、`f2fs-tools`、`btrfs-progs`、`ntfs3-mount`、`automount`、`blkid`、`losetup` |
 | 硬件与系统工具 | `cpufreq`（`luci-app-cpufreq`）、`ethtool`、`conntrack`、`curl`、`yq`、`shellsync` |
 | 中文本地化 | `default-settings-chn`、`luci-i18n-base-zh-cn` 及全部已选 LuCI 应用的中文语言包；默认语言 `zh_cn`、时区 `CST-8` |
 
@@ -90,7 +91,20 @@ sha256sum -c sha256sums.txt
 | **网络唤醒** | `luci-app-wol` + `etherwake` |
 | **无线** | 已整体移除（见下方「明确不包含」） |
 
-### 5. 流量监控与排障
+### 5. USB 3.0 存储与文件共享（轻量 NAS）
+
+| 类别 | 包含内容 |
+|---|---|
+| USB 3.0 与存储驱动 | `kmod-usb3`、`kmod-usb-xhci-hcd`（xHCI 主控）、`kmod-usb-dwc3` / `dwc3-qcom`、`kmod-usb-core`、`kmod-usb-storage`、`kmod-usb-storage-uas`（UASP 高速协议）、`kmod-usb-storage-extras`、`kmod-scsi-core` |
+| 文件系统 | **exFAT**（`kmod-fs-exfat`、`exfat-mkfs`、`exfat-fsck`）、**NTFS**（`kmod-fs-ntfs3`、`ntfs3-mount`）、**ext4**、**FAT32**（`kmod-fs-vfat`、`kmod-fs-msdos`）、**F2FS**、**Btrfs**（`kmod-fs-btrfs`、`btrfs-progs`） |
+| 自动挂载 | `block-mount`、`automount`（插入 U 盘/移动硬盘自动挂载到 `/mnt/...`） |
+| 磁盘管理 | `luci-app-diskman`（中文界面）+ `luci-i18n-diskman-zh-cn`：图形化分区、格式化、挂载/卸载、SMART 查看；配套 `parted`、`dosfstools`、`smartmontools`、`blkid`、`lsblk`、`btrfs-progs`，并带 `usbutils`（`lsusb`）便于识别设备。未启用 mdadm RAID 选项 |
+| 文件共享 | `luci-app-samba4` + `samba4-server`（Samba 4，SMB/CIFS）+ `luci-i18n-samba4-zh-cn`：LuCI「网络共享」中配置共享目录、用户与权限；启用 WSD 发现（`wsdd2`）与 VFS 模块，关闭 Avahi 以精简体积 |
+| 硬盘休眠 | `luci-app-hd-idle` + `hd-idle`：USB 移动硬盘空闲一定时间后自动休眠（减少发热与损耗）+ 中文语言包 |
+
+> **注意**：Samba 4、hd-idle 默认未启用，刷机后请在 LuCI「服务」中开启；DiskMan 在「系统 → DiskMan」使用。SMB 共享统一采用 Samba 4 方案，未包含 Ksmbd（避免重复）。
+
+### 6. 流量监控与排障
 
 | 工具 | 用途 |
 |---|---|
@@ -100,7 +114,7 @@ sha256sum -c sha256sums.txt
 | `tcpdump-mini`、`conntrack`、`tc-full`、`ethtool` | 抓包、连接跟踪与网络排障 |
 | `luci-app-vantage-traffic` | Vantage 首页按设备（conntrack）统计上下行速率 |
 
-### 6. 编译配置与优化
+### 7. 编译配置与优化
 
 | 项目 | 设置 |
 |---|---|
@@ -132,7 +146,8 @@ sha256sum -c sha256sums.txt
 - **lanspeed**：未包含。它依赖内核 BTF/kprobes，启用后内核镜像会超过本机 6MB 分区上限，因此不引入相关内核改动。
 - **内核 BTF / kprobes / ftrace / perf events**：关闭（与上一条对应）。
 - **Tailscale 本体**：仅包含 Vantage 的 Tailscale 面板，`tailscale` 软件包未选中。
-- **默认未启用的服务**：MosDNS、AdGuardHome 等（需手动开启）。
+- **Ksmbd**：未包含，SMB 文件共享统一使用 Samba 4（`luci-app-samba4`），避免与 Ksmbd 重复。
+- **默认未启用的服务**：MosDNS、AdGuardHome、Samba 4、hd-idle 等（需在 LuCI 中手动开启）。
 
 ---
 
