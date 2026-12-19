@@ -70,7 +70,9 @@ python3 "$REPO_DIR/scripts/patch-feeds.py" "$SRC"
 python3 "$REPO_DIR/scripts/patch-libwrt.py" "$SRC"
 
 echo "==> Install overlay files and build config"
-cp -a "$REPO_DIR/files/." "$SRC/"
+# OpenWrt overlays TOPDIR/files as an extra rootfs directory: keep the top-level "files" directory name
+rm -rf "$SRC/files"
+cp -a "$REPO_DIR/files" "$SRC/files"
 cp "$REPO_DIR/configs/nn6000v2.config" "$SRC/.config"
 
 echo "==> make defconfig"
