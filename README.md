@@ -102,7 +102,7 @@ sha256sum -c sha256sums.txt
 | 文件共享 | `luci-app-samba4` + `samba4-server`（Samba 4，SMB/CIFS）+ `luci-i18n-samba4-zh-cn`：LuCI「网络共享」中配置共享目录、用户与权限；启用 WSD 发现（`wsdd2`）与 VFS 模块，关闭 Avahi 以精简体积 |
 | 硬盘休眠 | `luci-app-hd-idle` + `hd-idle`：USB 移动硬盘空闲一定时间后自动休眠（减少发热与损耗）+ 中文语言包 |
 
-> **注意**：Samba 4、hd-idle 默认未启用，刷机后请在 LuCI「服务」中开启；DiskMan 在「系统 → DiskMan」使用。SMB 共享统一采用 Samba 4 方案，未包含 Ksmbd（避免重复）。
+> **注意**：Samba 4 默认随系统启动（未配置任何共享目录），在 LuCI「网络共享」中添加共享目录/用户即可使用；`hd-idle` 默认 `enabled=0`，需在 LuCI「服务 → hd-idle」中开启（默认可调整 `sda` 空闲时间）。DiskMan 在「系统 → DiskMan」使用。SMB 共享统一采用 Samba 4 方案，未包含 Ksmbd（避免重复）。
 
 ### 6. 流量监控与排障
 
@@ -147,7 +147,7 @@ sha256sum -c sha256sums.txt
 - **内核 BTF / kprobes / ftrace / perf events**：关闭（与上一条对应）。
 - **Tailscale 本体**：仅包含 Vantage 的 Tailscale 面板，`tailscale` 软件包未选中。
 - **Ksmbd**：未包含，SMB 文件共享统一使用 Samba 4（`luci-app-samba4`），避免与 Ksmbd 重复。
-- **默认未启用的服务**：MosDNS、AdGuardHome、Samba 4、hd-idle 等（需在 LuCI 中手动开启）。
+- **默认关闭或未配置的服务**：MosDNS、AdGuardHome 默认 `enabled=0`，`hd-idle` 默认 `enabled=0`（均需在 LuCI 中手动开启）；Samba 4 默认已启动但未配置共享目录。
 
 ---
 
