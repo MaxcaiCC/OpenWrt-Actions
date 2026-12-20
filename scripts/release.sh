@@ -22,31 +22,33 @@ cp "$SYS" "$FAC" "$MAN" "$OUT/"
 
 UPSTREAM_COMMIT="$(cd "$SRC" && git log -1 --format='%H')"
 UPSTREAM_SUBJECT="$(cd "$SRC" && git log -1 --format='%s')"
-UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-owrt}"
+UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-main}"
 BUILT_AT="$(date -u +'%Y-%m-%d %H:%M:%S UTC')"
 REPO_SHA="${GITHUB_SHA:-unknown}"
 
 NOTES=$(cat <<EOF
-ImmortalWrt PPE firmware for **Link NN6000 v2** (qualcommax / ipq60xx), rolling \`latest\` build.
+Mainline OpenWrt firmware for **Link NN6000 v2** (qualcommax / ipq60xx), rolling `latest` build.
 
-- Upstream: [VIKINGYFY/immortalwrt](${UPSTREAM_URL:-https://github.com/VIKINGYFY/immortalwrt.git}) branch \`${UPSTREAM_BRANCH}\`
-- Upstream commit: \`${UPSTREAM_COMMIT}\` — ${UPSTREAM_SUBJECT}
-- Build workflow commit: \`${REPO_SHA}\`
+- Upstream: [openwrt/openwrt](https://github.com/openwrt/openwrt) branch `${UPSTREAM_BRANCH}`
+- Upstream commit: `${UPSTREAM_COMMIT}` — ${UPSTREAM_SUBJECT}
+- Build workflow commit: `${REPO_SHA}`
 - Built at: ${BUILT_AT}
 
 Included / customized:
-- Default LAN IP \`192.168.2.1\`, Wi-Fi modules removed, NSS offload preserved
-- Vantage theme + apps, Nikki (pre-seeded geodata/UI), SmartDNS, EasyTier, UPnP, Arpbind, WoL, and monitoring tools
+- Default LAN IP `192.168.2.1`, Wi-Fi modules removed, PPE hardware flow offloading enabled
+- Themes: Argon (default) + Maofan
+- Nikki (pre-seeded geodata/UI), SmartDNS, EasyTier, UPnP, Arpbind, WoL, statistics/vnstat
 - mosdns + luci-app-mosdns (sbwml), AdGuardHome + luci-app-adguardhome (MinimaxFlora)
-- USB 3.0 storage (xhci/UAS, exFAT/NTFS3/ext4/FAT32/f2fs/btrfs, automount) + DiskMan, Samba 4, hd-idle
-- PPE SQM with ppe_cake.qos (default disabled); Optimizations: LTO, mold, ccache (DEVEL); kernel debug info reduced
+- USB 3.0 storage (xhci/UAS, exFAT/NTFS3/ext4/F2FS/Btrfs) + DiskMan, Samba 4, hd-idle
+- No SQM / QoS packages, no Vantage suite
+- Optimizations: LTO, mold, ccache (DEVEL); kernel debug info reduced
 
 Assets:
-- \`*-squashfs-sysupgrade.bin\` — keep-settings upgrade: \`sysupgrade <file>\` (default keeps config; do **not** add \`-n\`)
-- \`*-squashfs-factory.bin\` — factory / recovery image
-- \`*.manifest\`, \`sha256sums.txt\`
+- `*-squashfs-sysupgrade.bin` — keep-settings upgrade: `sysupgrade <file>` (default keeps config; do **not** add `-n`)
+- `*-squashfs-factory.bin` — factory / recovery image
+- `*.manifest`, `sha256sums.txt`
 
-Only one release (\`${TAG}\`) is kept; assets are replaced on every successful build.
+Only one release (`${TAG}`) is kept; assets are replaced on every successful build.
 EOF
 )
 

@@ -16,6 +16,9 @@ def main() -> int:
     root = pathlib.Path(sys.argv[1])
 
     # --- nikki mihomo variants -------------------------------------------
+    # The nikki feed ships a stale PKG_HASH for mihomo-meta: both the GitHub
+    # archive path and the clone-then-pack fallback produce fa3601c3..., so
+    # pin it here (recomputed against mihomo v1.19.35 on 2026-12-21).
     meta_hash = "fa3601c3d6648add7a9c78302e5d297781306b13d05302ad4ddc9f29b98357a3"
     for name in ("mihomo-meta", "mihomo-alpha"):
         p = root / "feeds" / "nikki" / name / "Makefile"
@@ -63,10 +66,12 @@ endef"""
         count=1,
         flags=re.S,
     )
-    if s3 == s or "adguardhome.init" in s3:
+    if "adguardhome.init" in s3:
         print("ERROR: failed to strip adguardhome core package service files", file=sys.stderr)
         return 1
-    if s3 != s:
+    if "call GoPackage/Package/Install/Bin,$(1))" in s2 and "capabilities/adguardhome.json" in s2 and s3 == s:
+        print("ok (already patched) " + str(p))
+    elif s3 != s:
         p.write_text(s3)
         print(f"patched {p}")
     else:

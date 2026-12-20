@@ -26,8 +26,8 @@ jobs:
     timeout-minutes: 350
     env:
       REPO_DIR: ${{ github.workspace }}
-      UPSTREAM_URL: https://github.com/VIKINGYFY/immortalwrt.git
-      UPSTREAM_BRANCH: owrt
+      UPSTREAM_URL: https://github.com/openwrt/openwrt.git
+      UPSTREAM_BRANCH: main
       CCACHE_DIR: /home/runner/.ccache-openwrt
       CCACHE_MAXSIZE: 3G
       FORCE_UNSAFE_CONFIGURE: '1'
