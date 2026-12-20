@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Prepare LibWrt source tree, feeds, external packages, patches, overlay files and .config
+# Prepare VIKINGYFY/immortalwrt (owrt) source, feeds, external apps and config.
 set -euo pipefail
 
 REPO_DIR="${REPO_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
-UPSTREAM_URL="${UPSTREAM_URL:-https://github.com/LiBwrt/LibWrt.git}"
-UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-25.12-nss}"
+UPSTREAM_URL="${UPSTREAM_URL:-https://github.com/VIKINGYFY/immortalwrt.git}"
+UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-owrt}"
 SRC="${SRC:-$REPO_DIR/openwrt}"
 
 echo "==> REPO_DIR=$REPO_DIR"
@@ -23,7 +23,6 @@ src-git easytier https://github.com/EasyTier/luci-app-easytier.git;main
 src-git nikki https://github.com/nikkinikki-org/OpenWrt-nikki.git;main
 src-git vantage https://github.com/anothaDev/luci-theme-vantage.git;main
 EOF
-# remove accidental duplicates / keep last definition of each src-git line
 python3 - <<'PY'
 from pathlib import Path
 p = Path('feeds.conf')
@@ -39,8 +38,7 @@ for ln in lines:
         seen[parts[1]] = s
     else:
         out.append(s)
-out += list(seen.values())
-p.write_text('\n'.join(out) + '\n')
+p.write_text('\n'.join(out + list(seen.values())) + '\n')
 PY
 cat feeds.conf
 
@@ -51,26 +49,27 @@ echo "==> feeds update/install"
 echo "==> External application packages"
 rm -rf /tmp/mosdns-repo /tmp/agh-repo
 git clone --depth=1 https://github.com/sbwml/luci-app-mosdns.git /tmp/mosdns-repo
-rm -rf package/mosdns package/luci-app-mosdns package/geo2txt
+rm -rf package/mosdns package/luci-app-mosdns package/geo2txt package/feeds/packages/mosdns
 cp -r /tmp/mosdns-repo/mosdns package/mosdns
 cp -r /tmp/mosdns-repo/luci-app-mosdns package/luci-app-mosdns
 cp -r /tmp/mosdns-repo/geo2txt package/geo2txt
 
 git clone --depth=1 https://github.com/MinimaxFlora/luci-app-adguardhome.git /tmp/agh-repo
-rm -rf package/luci-app-adguardhome
+rm -rf package/luci-app-adguardhome package/feeds/luci/luci-app-adguardhome
 mkdir -p package/luci-app-adguardhome
 cp -r /tmp/agh-repo/Makefile /tmp/agh-repo/htdocs /tmp/agh-repo/po /tmp/agh-repo/root package/luci-app-adguardhome/
 
-# These two feed packages are replaced by the external versions above
-rm -f package/feeds/packages/mosdns package/feeds/luci/luci-app-adguardhome
-rm -rf feeds/luci/applications/luci-app-adguardhome/po/zh_Hans 2>/dev/null || true
+echo "==> PPE SQM scripts (ppe_cake.qos + hw_ppe.qos)"
+rm -rf package/sqm-scripts package/feeds/packages/sqm-scripts
+mkdir -p package/sqm-scripts
+curl -fsSL "https://raw.githubusercontent.com/JuliusBairaktaris/openwrt-ppe-nss/ppe-nss/package/network/utils/sqm-scripts/Makefile" -o package/sqm-scripts/Makefile
+sed -i '/^PKG_MIRROR_HASH:=/d' package/sqm-scripts/Makefile
 
-echo "==> Apply patch scripts"
+echo "==> Apply patches"
 python3 "$REPO_DIR/scripts/patch-feeds.py" "$SRC"
 python3 "$REPO_DIR/scripts/patch-libwrt.py" "$SRC"
 
 echo "==> Install overlay files and build config"
-# OpenWrt overlays TOPDIR/files as an extra rootfs directory: keep the top-level "files" directory name
 rm -rf "$SRC/files"
 cp -a "$REPO_DIR/files" "$SRC/files"
 cp "$REPO_DIR/configs/nn6000v2.config" "$SRC/.config"
@@ -96,18 +95,16 @@ for sym in \
   CONFIG_PACKAGE_luci-app-arpbind CONFIG_PACKAGE_luci-app-wol \
   CONFIG_PACKAGE_luci-app-statistics CONFIG_PACKAGE_luci-app-vnstat2 \
   CONFIG_PACKAGE_luci-app-diskman CONFIG_PACKAGE_luci-app-samba4 CONFIG_PACKAGE_luci-app-hd-idle \
-  CONFIG_PACKAGE_kmod-usb3 CONFIG_PACKAGE_kmod-usb-storage CONFIG_PACKAGE_kmod-usb-storage-uas \
-  CONFIG_PACKAGE_kmod-fs-exfat CONFIG_PACKAGE_kmod-fs-ntfs3 CONFIG_PACKAGE_kmod-fs-btrfs \
-  CONFIG_PACKAGE_samba4-server CONFIG_PACKAGE_hd-idle CONFIG_PACKAGE_usbutils \
-  CONFIG_PACKAGE_luci-i18n-base-zh-cn CONFIG_PACKAGE_luci-i18n-diskman-zh-cn \
-  CONFIG_PACKAGE_luci-i18n-samba4-zh-cn CONFIG_PACKAGE_luci-i18n-hd-idle-zh-cn
+  CONFIG_PACKAGE_sqm-scripts CONFIG_PACKAGE_luci-app-sqm CONFIG_PACKAGE_kmod-sched-cake \
+  CONFIG_PACKAGE_kmod-ifb CONFIG_PACKAGE_tc-full \
+  CONFIG_PACKAGE_qca-ppe-qos CONFIG_PACKAGE_luci-app-qca-ppe-qos \
+  CONFIG_PACKAGE_luci-i18n-base-zh-cn CONFIG_PACKAGE_luci-i18n-sqm-zh-cn
 do
   grep -qx "$sym=y" .config || { echo "ERROR: $sym is not enabled"; missing=1; }
 done
 [ "$missing" -eq 0 ] || { echo "Config verification failed"; exit 1; }
 
-# make sure removed/not-wanted features stay off
-for sym in CONFIG_PACKAGE_luci-app-lanspeed CONFIG_PACKAGE_lanspeedd CONFIG_PACKAGE_kmod-qca-nss-drv-wifi-meshmgr CONFIG_PACKAGE_kmod-ath11k CONFIG_PACKAGE_wpad-openssl; do
+for sym in CONFIG_PACKAGE_luci-app-lanspeed CONFIG_PACKAGE_lanspeedd CONFIG_PACKAGE_kmod-ath11k CONFIG_PACKAGE_wpad-openssl CONFIG_PACKAGE_hostapd-common CONFIG_PACKAGE_wifi-scripts; do
   if grep -qx "$sym=y" .config; then echo "ERROR: $sym should be disabled"; missing=1; fi
 done
 [ "$missing" -eq 0 ] || { echo "Config verification failed (unwanted enabled)"; exit 1; }

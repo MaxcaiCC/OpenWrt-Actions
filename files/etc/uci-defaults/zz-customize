@@ -36,4 +36,30 @@ fi
 # --- LuCI static assets cache bust: refresh /lib/apk/db/installed mtime so the resource version (?v=) changes ---
 touch /lib/apk/db/installed 2>/dev/null
 
+
+# --- PPE hardware flow offloading (required for PPE forwarding/shaping) ---
+uci -q set firewall.@defaults[0].flow_offloading='1'
+uci -q set firewall.@defaults[0].flow_offloading_hw='1'
+uci -q commit firewall
+
+# --- PPE SQM / CAKE (default disabled; set ~90-95% of line rate in LuCI) ---
+if [ -f /etc/config/sqm ]; then
+	wan_dev=$(uci -q get network.wan.device)
+	[ -n "$wan_dev" ] || wan_dev='wan'
+	wan_dev=${wan_dev%%.*}
+	uci -q set sqm.wan=sqm
+	uci -q set sqm.wan.enabled='0'
+	uci -q set sqm.wan.interface="$wan_dev"
+	uci -q set sqm.wan.qdisc='cake'
+	uci -q set sqm.wan.script='ppe_cake.qos'
+	uci -q set sqm.wan.download='0'
+	uci -q set sqm.wan.upload='0'
+	uci -q set sqm.wan.qdisc_advanced='0'
+	uci -q set sqm.wan.ingress_ecn='ECN'
+	uci -q set sqm.wan.egress_ecn='ECN'
+	uci -q set sqm.wan.linklayer='ethernet'
+	uci -q set sqm.wan.overhead='44'
+	uci -q commit sqm
+fi
+
 exit 0

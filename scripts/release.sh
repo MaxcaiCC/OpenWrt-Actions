@@ -11,9 +11,9 @@ TAG="${RELEASE_TAG:-latest}"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
-SYS=$(ls "$ART"/libwrt-qualcommax-ipq60xx-link_nn6000-v2-squashfs-sysupgrade.bin)
-FAC=$(ls "$ART"/libwrt-qualcommax-ipq60xx-link_nn6000-v2-squashfs-factory.bin)
-MAN=$(ls "$ART"/libwrt-qualcommax-ipq60xx-link_nn6000-v2.manifest)
+SYS=$(ls "$ART"/*link_nn6000-v2-squashfs-sysupgrade.bin)
+FAC=$(ls "$ART"/*link_nn6000-v2-squashfs-factory.bin)
+MAN=$(ls "$ART"/*link_nn6000-v2.manifest)
 cp "$SYS" "$FAC" "$MAN" "$OUT/"
 (
   cd "$OUT"
@@ -22,14 +22,14 @@ cp "$SYS" "$FAC" "$MAN" "$OUT/"
 
 UPSTREAM_COMMIT="$(cd "$SRC" && git log -1 --format='%H')"
 UPSTREAM_SUBJECT="$(cd "$SRC" && git log -1 --format='%s')"
-UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-25.12-nss}"
+UPSTREAM_BRANCH="${UPSTREAM_BRANCH:-owrt}"
 BUILT_AT="$(date -u +'%Y-%m-%d %H:%M:%S UTC')"
 REPO_SHA="${GITHUB_SHA:-unknown}"
 
 NOTES=$(cat <<EOF
-LibWrt firmware for **Link NN6000 v2** (qualcommax / ipq60xx), rolling \`latest\` build.
+ImmortalWrt PPE firmware for **Link NN6000 v2** (qualcommax / ipq60xx), rolling \`latest\` build.
 
-- Upstream: [LiBwrt/LibWrt](${UPSTREAM_URL:-https://github.com/LiBwrt/LibWrt}) branch \`${UPSTREAM_BRANCH}\`
+- Upstream: [VIKINGYFY/immortalwrt](${UPSTREAM_URL:-https://github.com/VIKINGYFY/immortalwrt.git}) branch \`${UPSTREAM_BRANCH}\`
 - Upstream commit: \`${UPSTREAM_COMMIT}\` — ${UPSTREAM_SUBJECT}
 - Build workflow commit: \`${REPO_SHA}\`
 - Built at: ${BUILT_AT}
@@ -39,7 +39,7 @@ Included / customized:
 - Vantage theme + apps, Nikki (pre-seeded geodata/UI), SmartDNS, EasyTier, UPnP, Arpbind, WoL, and monitoring tools
 - mosdns + luci-app-mosdns (sbwml), AdGuardHome + luci-app-adguardhome (MinimaxFlora)
 - USB 3.0 storage (xhci/UAS, exFAT/NTFS3/ext4/FAT32/f2fs/btrfs, automount) + DiskMan, Samba 4, hd-idle
-- Optimizations: LTO, mold, ccache (DEVEL); kernel debug info reduced
+- PPE SQM with ppe_cake.qos (default disabled); Optimizations: LTO, mold, ccache (DEVEL); kernel debug info reduced
 
 Assets:
 - \`*-squashfs-sysupgrade.bin\` — keep-settings upgrade: \`sysupgrade <file>\` (default keeps config; do **not** add \`-n\`)
