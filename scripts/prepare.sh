@@ -70,7 +70,7 @@ python3 "$REPO_DIR/scripts/patch-feeds.py" "$SRC"
 python3 "$REPO_DIR/scripts/patch-openwrt.py" "$SRC"
 
 echo "==> Fetch Nikki runtime assets (geodata + UI) into overlay"
-"$REPO_DIR/scripts/fetch_nikki.sh"
+bash "$REPO_DIR/scripts/fetch_nikki.sh"
 
 echo "==> Install overlay files and build config"
 rm -rf "$SRC/files"
