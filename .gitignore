@@ -3,3 +3,6 @@ openwrt/
 release/
 *.log
 upstream-commit.txt
+
+# Nikki runtime assets are fetched at build time by scripts/fetch_nikki.sh
+files/etc/nikki/
