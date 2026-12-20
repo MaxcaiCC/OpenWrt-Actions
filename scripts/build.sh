@@ -6,7 +6,7 @@ REPO_DIR="${REPO_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
 SRC="${SRC:-$REPO_DIR/openwrt}"
 cd "$SRC"
 
-export CCACHE_DIR="${CCACHE_DIR:-/home/runner/.ccache-libwrt}"
+export CCACHE_DIR="${CCACHE_DIR:-/home/runner/.ccache-openwrt}"
 export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-3G}"
 if command -v ccache >/dev/null 2>&1; then
   ccache -M "$CCACHE_MAXSIZE" >/dev/null 2>&1 || true

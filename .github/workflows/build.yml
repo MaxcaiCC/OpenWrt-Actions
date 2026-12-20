@@ -1,4 +1,4 @@
-name: Build LibWrt for Link NN6000 v2
+name: Build OpenWrt for Link NN6000 v2
 
 on:
   schedule:
@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: libwrt-nn6000v2-build
+  group: openwrt-nn6000v2-build
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
       REPO_DIR: ${{ github.workspace }}
       UPSTREAM_URL: https://github.com/VIKINGYFY/immortalwrt.git
       UPSTREAM_BRANCH: owrt
-      CCACHE_DIR: /home/runner/.ccache-libwrt
+      CCACHE_DIR: /home/runner/.ccache-openwrt
       CCACHE_MAXSIZE: 3G
       FORCE_UNSAFE_CONFIGURE: '1'
       DEBIAN_FRONTEND: noninteractive
@@ -76,7 +76,7 @@ jobs:
       - name: Cache compiler cache (ccache)
         uses: actions/cache@v4
         with:
-          path: /home/runner/.ccache-libwrt
+          path: /home/runner/.ccache-openwrt
           key: ccache-${{ github.run_id }}
           restore-keys: |
             ccache-

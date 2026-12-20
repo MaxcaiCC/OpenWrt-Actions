@@ -47,7 +47,7 @@ patches/                  源码改动参考
 ```sh
 export REPO_DIR=$PWD
 bash scripts/prepare.sh
-export CCACHE_DIR=$HOME/.ccache-libwrt CCACHE_MAXSIZE=3G
+export CCACHE_DIR=$HOME/.ccache-openwrt CCACHE_MAXSIZE=3G
 bash scripts/build.sh
 ```
 

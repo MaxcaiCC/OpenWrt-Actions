@@ -67,7 +67,7 @@ sed -i '/^PKG_MIRROR_HASH:=/d' package/sqm-scripts/Makefile
 
 echo "==> Apply patches"
 python3 "$REPO_DIR/scripts/patch-feeds.py" "$SRC"
-python3 "$REPO_DIR/scripts/patch-libwrt.py" "$SRC"
+python3 "$REPO_DIR/scripts/patch-openwrt.py" "$SRC"
 
 echo "==> Install overlay files and build config"
 rm -rf "$SRC/files"

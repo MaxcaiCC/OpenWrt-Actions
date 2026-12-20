@@ -67,7 +67,7 @@ fi
 echo "==> Creating release '$TAG'"
 gh release create "$TAG" "$OUT"/*.bin "$OUT"/*.manifest "$OUT/sha256sums.txt" \
   --target "$( [ -n "${GITHUB_SHA:-}" ] && echo "$GITHUB_SHA" || echo main )" \
-  --title "LibWrt NN6000 v2 — latest" \
+  --title "OpenWrt NN6000 v2 — latest" \
   --notes "$NOTES" \
   --latest
 
