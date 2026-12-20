@@ -3,7 +3,7 @@
 [![Build](https://github.com/MaxcaiCC/OpenWrt-Actions/actions/workflows/build.yml/badge.svg)](https://github.com/MaxcaiCC/OpenWrt-Actions/actions/workflows/build.yml)
 [![Latest](https://img.shields.io/github/v/release/MaxcaiCC/OpenWrt-Actions?label=latest)](https://github.com/MaxcaiCC/OpenWrt-Actions/releases/tag/latest)
 
-自动编译 **Link NN6000 v2**（IPQ6018，4GB eMMC，纯有线）的 OpenWrt 固件。基于 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt) `owrt` 分支，内核 6.18，使用 PPE 硬件卸载（非厂商 NSS/ECM）。
+自动编译 **Link NN6000 v2**（IPQ6018，4GB eMMC，纯有线）的 OpenWrt 固件。基于 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt) `owrt` 分支，内核 6.18
 
 - 每日北京时间 02:00 自动构建，也可手动触发或推送 `configs/files/scripts` 触发。
 - 每次拉取上游最新代码，与源码更新同步。
@@ -12,7 +12,7 @@
 ## 固件包含
 
 - **主题/语言**：Vantage 全套应用，简体中文，默认 LAN `192.168.2.1`。
-- **代理/DNS**：Nikki（预置 geodata 与 Zashboard UI）、SmartDNS、MosDNS、AdGuardHome（后两者默认未启用）。
+- **代理/DNS**：Nikki、SmartDNS、MosDNS、AdGuardHome。
 - **组网/工具**：EasyTier、UPnP、Arpbind、WoL、DiskMan、Samba 4、hd-idle、iftop、tcpdump、statistics。
 - **SQM**：`sqm-scripts` + `ppe_cake.qos` + `luci-app-sqm` + `kmod-sched-cake` + `qca-ppe-qos`。PPE 卸载保持开启，同时运行完整 CAKE。
 - **优化**：LTO、mold、ccache、DEVEL
