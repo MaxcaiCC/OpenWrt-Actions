@@ -91,6 +91,8 @@ sha256sum -c sha256sums.txt
 
 > 说明：`ppe_cake.qos` 让报文在 PPE 中完成查表/NAT/封装后，仅在 CPU 经过 CAKE qdisc，卸载保持开启；因此可以同时获得 CAKE 的 per-host 公平/tin/ECN 与 PPE 的线速转发。`hw_ppe.qos` 亦随脚本提供，可在 LuCI 中改选纯硬件 tbf 整形。
 
+> 注意：`sqm-scripts` 包自带一个默认禁用、名为 `eth1` 的示例队列（脚本为 `piece_of_cake.qos`）。本固件另建 `wan` 队列（脚本为 `ppe_cake.qos`），同样默认禁用。使用时请在 LuCI「网络 → SQM QoS」中**编辑 `wan` 队列**、填入线路速率并启用；可忽略或删除自带的 `eth1` 示例队列。
+
 ### 6. 编译配置与优化
 
 | 项目 | 设置 |
