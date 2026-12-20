@@ -1,4 +1,4 @@
-# LibWrt-Actions
+# OpenWrt-Actions
 
 [![Build](https://github.com/MaxcaiCC/OpenWrt-Actions/actions/workflows/build.yml/badge.svg)](https://github.com/MaxcaiCC/OpenWrt-Actions/actions/workflows/build.yml)
 [![Latest](https://img.shields.io/github/v/release/MaxcaiCC/OpenWrt-Actions?label=latest)](https://github.com/MaxcaiCC/OpenWrt-Actions/releases/tag/latest)
@@ -15,8 +15,7 @@
 - **代理/DNS**：Nikki（预置 geodata 与 Zashboard UI）、SmartDNS、MosDNS、AdGuardHome（后两者默认未启用）。
 - **组网/工具**：EasyTier、UPnP、Arpbind、WoL、DiskMan、Samba 4、hd-idle、iftop、tcpdump、statistics。
 - **SQM**：`sqm-scripts` + `ppe_cake.qos` + `luci-app-sqm` + `kmod-sched-cake` + `qca-ppe-qos`。PPE 卸载保持开启，同时运行完整 CAKE。
-- **优化**：LTO、mold、ccache、DEVEL；6MB 内核分区限制下关闭 BTF/kprobes。
-- **不包含**：Wi-Fi、厂商 NSS/ECM、lanspeed。
+- **优化**：LTO、mold、ccache、DEVEL
 
 ### 启用 SQM
 
@@ -31,7 +30,7 @@ sha256sum -c sha256sums.txt
 sysupgrade /tmp/immortalwrt-qualcommax-ipq60xx-link_nn6000-v2-squashfs-sysupgrade.bin
 ```
 
-保留配置升级不加 `-n`。从 LiBwrt 厂商 NSS 固件升级属于技术栈切换，请先备份配置（尤其 PPPoE）。
+保留配置升级不加 `-n`
 
 ## 仓库结构
 
