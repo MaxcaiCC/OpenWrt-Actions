@@ -1,13 +1,13 @@
 # LibWrt-Actions
 
-[![Build](https://github.com/MaxcaiCC/LibWrt-Actions/actions/workflows/build.yml/badge.svg)](https://github.com/MaxcaiCC/LibWrt-Actions/actions/workflows/build.yml)
-[![Latest](https://img.shields.io/github/v/release/MaxcaiCC/LibWrt-Actions?label=latest)](https://github.com/MaxcaiCC/LibWrt-Actions/releases/tag/latest)
+[![Build](https://github.com/MaxcaiCC/OpenWrt-Actions/actions/workflows/build.yml/badge.svg)](https://github.com/MaxcaiCC/OpenWrt-Actions/actions/workflows/build.yml)
+[![Latest](https://img.shields.io/github/v/release/MaxcaiCC/OpenWrt-Actions?label=latest)](https://github.com/MaxcaiCC/OpenWrt-Actions/releases/tag/latest)
 
 自动编译 **Link NN6000 v2**（IPQ6018，4GB eMMC，纯有线）的 OpenWrt 固件。基于 [VIKINGYFY/immortalwrt](https://github.com/VIKINGYFY/immortalwrt) `owrt` 分支，内核 6.18，使用 PPE 硬件卸载（非厂商 NSS/ECM）。
 
 - 每日北京时间 02:00 自动构建，也可手动触发或推送 `configs/files/scripts` 触发。
 - 每次拉取上游最新代码，与源码更新同步。
-- 仓库只保留一个 [`latest` Release](https://github.com/MaxcaiCC/LibWrt-Actions/releases/tag/latest)，新构建覆盖旧产物。
+- 仓库只保留一个 [`latest` Release](https://github.com/MaxcaiCC/OpenWrt-Actions/releases/tag/latest)，新构建覆盖旧产物。
 
 ## 固件包含
 
@@ -24,7 +24,7 @@
 
 ## 下载与刷机
 
-从 [latest Release](https://github.com/MaxcaiCC/LibWrt-Actions/releases/tag/latest) 下载 `sysupgrade.bin`、`factory.bin`、`manifest`、`sha256sums.txt`。
+从 [latest Release](https://github.com/MaxcaiCC/OpenWrt-Actions/releases/tag/latest) 下载 `sysupgrade.bin`、`factory.bin`、`manifest`、`sha256sums.txt`。
 
 ```sh
 sha256sum -c sha256sums.txt
