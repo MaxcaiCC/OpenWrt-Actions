@@ -5,13 +5,6 @@ on:
     # 每周一 02:00（北京时间，UTC 周日 18:00）
     - cron: '0 18 * * 0'
   workflow_dispatch:
-  push:
-    paths:
-      - 'configs/**'
-      - 'files/**'
-      - 'patches/**'
-      - 'scripts/**'
-      - '.github/workflows/build.yml'
 
 permissions:
   contents: write
