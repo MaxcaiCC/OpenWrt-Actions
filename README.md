@@ -5,7 +5,7 @@
 
 自动编译 **Link NN6000 v2**（IPQ6000，2GB RAM / 256GB eMMC，纯有线）的 OpenWrt 固件。基于 [openwrt/openwrt](https://github.com/openwrt/openwrt) `main` 分支，内核 6.18，qualcommax 原生 PPE 网络栈（qca_edma/qca_ppe）。
 
-- 每日北京时间 02:00 自动构建，也可手动触发或推送 `configs/files/scripts` 触发。
+- 每周一北京时间 02:00 自动构建；push 不会触发构建，需构建时在 Actions 页面手动触发（workflow_dispatch）。
 - 每次拉取上游最新代码，与源码更新同步。
 - 仓库只保留一个 [`latest` Release](https://github.com/MaxcaiCC/OpenWrt-Actions/releases/tag/latest)，新构建覆盖旧产物。
 
