@@ -11,12 +11,12 @@
 
 ## 固件包含
 
-- **主题/语言**：Argon（默认）+ Maofan，简体中文，默认 LAN `192.168.2.1`。
+- **主题/语言**：Vantage 全套（默认，不含 Tailscale 应用），简体中文，默认 LAN `192.168.2.1`。
 - **硬件卸载**：PPE flowtable 硬件卸载（NAT/PPPoE/VLAN，fw4 flowtable），`flow_offloading_hw` 默认开启。
-- **代理/DNS**：Nikki（预置 geodata/UI，国内镜像下载）、SmartDNS、MosDNS、AdGuardHome。
+- **代理/DNS**：Nikki（预置 geodata/UI，国内镜像下载）、SmartDNS、MosDNS、AdGuardHome、UPnP（允许 CGNAT 外网 IP 映射）。
 - **组网/工具**：EasyTier、UPnP、Arpbind、WoL、DiskMan、Samba 4、hd-idle、statistics、vnstat2。
 - **USB 存储**：USB 3.0（xhci/UAS），exFAT/NTFS3/ext4/FAT32/F2FS/Btrfs。
-- **不含**：Wi-Fi 驱动、SQM/QoS 套件、Vantage 主题套件。
+- **不含**：Wi-Fi 驱动、SQM/QoS 套件、Vantage Tailscale 应用。
 - **优化**：LTO、mold、ccache、DEVEL
 
 ## 下载与刷机
@@ -51,4 +51,4 @@ bash scripts/build.sh
 
 ## 致谢
 
-[openwrt/openwrt](https://github.com/openwrt/openwrt) · [JuliusBairaktaris/openwrt-ppe-nss](https://github.com/JuliusBairaktaris/openwrt-ppe-nss) · [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) · [huladabang/luci-theme-maofan](https://github.com/huladabang/luci-theme-maofan) · [sbwml/luci-app-mosdns](https://github.com/sbwml/luci-app-mosdns) · [MinimaxFlora/luci-app-adguardhome](https://github.com/MinimaxFlora/luci-app-adguardhome)
+[openwrt/openwrt](https://github.com/openwrt/openwrt) · [JuliusBairaktaris/openwrt-ppe-nss](https://github.com/JuliusBairaktaris/openwrt-ppe-nss) · [anothaDev/luci-theme-vantage](https://github.com/anothaDev/luci-theme-vantage) · [sbwml/luci-app-mosdns](https://github.com/sbwml/luci-app-mosdns) · [MinimaxFlora/luci-app-adguardhome](https://github.com/MinimaxFlora/luci-app-adguardhome)

@@ -27,7 +27,7 @@ echo "==> Extra feeds"
 cat >> feeds.conf <<'EOF'
 src-git easytier https://github.com/EasyTier/luci-app-easytier.git;main
 src-git nikki https://github.com/nikkinikki-org/OpenWrt-nikki.git;main
-src-git maofan https://github.com/huladabang/luci-theme-maofan.git;main
+src-git vantage https://github.com/anothaDev/luci-theme-vantage.git;main
 EOF
 python3 - <<'PY'
 from pathlib import Path
@@ -53,7 +53,7 @@ echo "==> feeds update/install"
 ./scripts/feeds install -a
 
 echo "==> External application packages"
-rm -rf /tmp/mosdns-repo /tmp/agh-repo /tmp/argon-repo /tmp/iluci
+rm -rf /tmp/mosdns-repo /tmp/agh-repo /tmp/iluci
 git clone --depth 1 https://github.com/sbwml/luci-app-mosdns.git /tmp/mosdns-repo
 rm -rf package/mosdns package/luci-app-mosdns package/geo2txt package/feeds/packages/mosdns
 cp -r /tmp/mosdns-repo/mosdns package/mosdns
@@ -64,11 +64,6 @@ git clone --depth 1 https://github.com/MinimaxFlora/luci-app-adguardhome.git /tm
 rm -rf package/luci-app-adguardhome package/feeds/luci/luci-app-adguardhome
 mkdir -p package/luci-app-adguardhome
 cp -r /tmp/agh-repo/Makefile /tmp/agh-repo/htdocs /tmp/agh-repo/po /tmp/agh-repo/root package/luci-app-adguardhome/
-
-git clone --depth 1 -b master https://github.com/jerrykuku/luci-theme-argon.git /tmp/argon-repo
-rm -rf package/luci-theme-argon
-cp -r /tmp/argon-repo package/luci-theme-argon
-rm -rf package/luci-theme-argon/.git
 
 git clone --depth 1 --filter=blob:none --sparse https://github.com/immortalwrt/luci.git /tmp/iluci
 git -C /tmp/iluci sparse-checkout set applications/luci-app-diskman applications/luci-app-arpbind
@@ -102,7 +97,9 @@ for sym in \
   CONFIG_TARGET_qualcommax CONFIG_TARGET_qualcommax_ipq60xx \
   CONFIG_TARGET_qualcommax_ipq60xx_DEVICE_link_nn6000-v2 \
   CONFIG_DEVEL CONFIG_CCACHE CONFIG_USE_LTO CONFIG_USE_MOLD \
-  CONFIG_PACKAGE_luci-theme-argon CONFIG_PACKAGE_luci-theme-maofan \
+  CONFIG_PACKAGE_luci-theme-vantage \
+  CONFIG_PACKAGE_luci-app-vantage \
+  CONFIG_PACKAGE_luci-app-vantage-traffic CONFIG_PACKAGE_luci-app-vantage-updater \
   CONFIG_PACKAGE_nikki CONFIG_PACKAGE_luci-app-nikki \
   CONFIG_PACKAGE_smartdns CONFIG_PACKAGE_luci-app-smartdns \
   CONFIG_PACKAGE_easytier CONFIG_PACKAGE_luci-app-easytier \
@@ -119,7 +116,7 @@ do
 done
 [ "$missing" -eq 0 ] || { echo "Config verification failed"; exit 1; }
 
-for sym in CONFIG_PACKAGE_luci-theme-vantage CONFIG_PACKAGE_luci-app-vantage \
+for sym in CONFIG_PACKAGE_luci-app-vantage-tailscale \
   CONFIG_PACKAGE_sqm-scripts CONFIG_PACKAGE_luci-app-sqm \
   CONFIG_PACKAGE_qca-ppe-qos CONFIG_PACKAGE_luci-app-qca-ppe-qos \
   CONFIG_PACKAGE_luci-app-lanspeed CONFIG_PACKAGE_kmod-ath11k CONFIG_PACKAGE_wpad-openssl; do
