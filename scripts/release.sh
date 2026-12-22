@@ -27,28 +27,28 @@ BUILT_AT="$(date -u +'%Y-%m-%d %H:%M:%S UTC')"
 REPO_SHA="${GITHUB_SHA:-unknown}"
 
 NOTES=$(cat <<EOF
-Mainline OpenWrt firmware for **Link NN6000 v2** (qualcommax / ipq60xx), rolling `latest` build.
+Mainline OpenWrt firmware for **Link NN6000 v2** (qualcommax / ipq60xx), rolling \`latest\` build.
 
-- Upstream: [openwrt/openwrt](https://github.com/openwrt/openwrt) branch `${UPSTREAM_BRANCH}`
-- Upstream commit: `${UPSTREAM_COMMIT}` — ${UPSTREAM_SUBJECT}
-- Build workflow commit: `${REPO_SHA}`
+- Upstream: [openwrt/openwrt](https://github.com/openwrt/openwrt) branch \`${UPSTREAM_BRANCH}\`
+- Upstream commit: \`${UPSTREAM_COMMIT}\` — ${UPSTREAM_SUBJECT}
+- Build workflow commit: \`${REPO_SHA}\`
 - Built at: ${BUILT_AT}
 
 Included / customized:
-- Default LAN IP `192.168.2.1`, Wi-Fi modules removed, PPE hardware flow offloading enabled
-- Themes: Argon (default) + Maofan
-- Nikki (pre-seeded geodata/UI), SmartDNS, EasyTier, UPnP, Arpbind, WoL, statistics/vnstat
+- Default LAN IP \`192.168.2.1\`, Wi-Fi modules removed, PPE hardware flow offloading enabled
+- Themes: Vantage (default, no aps/tailscale), with app icons
+- Nikki (pre-seeded geodata/UI), SmartDNS, EasyTier, UPnP (CGNAT ext IP allowed), Arpbind, WoL, statistics/vnstat
 - mosdns + luci-app-mosdns (sbwml), AdGuardHome + luci-app-adguardhome (MinimaxFlora)
 - USB 3.0 storage (xhci/UAS, exFAT/NTFS3/ext4/F2FS/Btrfs) + DiskMan, Samba 4, hd-idle
-- No SQM / QoS packages, no Vantage suite
+- No SQM / QoS packages, no Wi-Fi drivers
 - Optimizations: LTO, mold, ccache (DEVEL); kernel debug info reduced
 
 Assets:
-- `*-squashfs-sysupgrade.bin` — keep-settings upgrade: `sysupgrade <file>` (default keeps config; do **not** add `-n`)
-- `*-squashfs-factory.bin` — factory / recovery image
-- `*.manifest`, `sha256sums.txt`
+- \`*-squashfs-sysupgrade.bin\` — keep-settings upgrade: \`sysupgrade <file>\` (default keeps config; do **not** add \`-n\`)
+- \`*-squashfs-factory.bin\` — factory / recovery image
+- \`*.manifest\`, \`sha256sums.txt\`
 
-Only one release (`${TAG}`) is kept; assets are replaced on every successful build.
+Only one release (\`${TAG}\`) is kept; assets are replaced on every successful build.
 EOF
 )
 
